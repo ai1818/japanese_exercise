@@ -117,7 +117,7 @@ const SURPRISE_AFTER = 2;  // 一段对话「任务完成」满几次后自动�
 let RP = null, RP_CN = false;  // 角色扮演的状态 / 是否显示对方的中文
 let rec = null, chunks = [], recording = false, lastPayload = null;
 const ttsCache = {};
-const WHO = { staff: '💁', doctor: '👨‍⚕️', stylist: '💇', driver: '📦', officer: '🏛️', manager: '🔧', me: '🙋' };
+const WHO = { staff: '💁', doctor: '👨‍⚕️', stylist: '💇', driver: '📦', officer: '🏛️', manager: '🔧', professor: '🧑‍🏫', student: '🧑‍🎓', friend: '🧑', me: '🙋' };
 
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 async function api(path, body) {
