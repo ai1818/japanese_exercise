@@ -1,0 +1,7 @@
+{
+  "worktree": {
+    "setup": [
+      "mkdir -p data; for d in '01_自分の材料' '02_企業別' '06_日本語口語'; do src=\"$PASEO_SOURCE_CHECKOUT_PATH/data/$d\"; if [ -d \"$src\" ] && [ ! -e \"data/$d\" ] && [ ! -L \"data/$d\" ]; then cp -R \"$src\" \"data/$d\"; fi; done; if [ -d \"$PASEO_SOURCE_CHECKOUT_PATH/data/tts_cache\" ] && [ ! -e data/tts_cache ] && [ ! -L data/tts_cache ]; then ln -s \"$PASEO_SOURCE_CHECKOUT_PATH/data/tts_cache\" data/tts_cache; fi"
+    ]
+  }
+}
