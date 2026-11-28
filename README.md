@@ -81,10 +81,10 @@ launchctl kickstart -k gui/$(id -u)/$(launchctl list | awk '$3 ~ /\.jp_coach$/ {
 
 ```bash
 # 查看 serve 状态和访问地址（https://<本机名>.<tailnet>.ts.net）
-/Applications/Tailscale.app/Contents/MacOS/Tailscale serve status
+tailscale serve status
 
 # 重新发布（后台常驻）
-/Applications/Tailscale.app/Contents/MacOS/Tailscale serve --bg 18765
+tailscale serve --bg 18765
 ```
 
 ### 密钥
