@@ -32,7 +32,7 @@ def main() -> int:
     # 1. 生活场景待归档
     marked = [s for s in jc.load_scenes() if s.get("status") == "marked_archive"]
     for s in marked:
-        todo.append(f"🗂 生活场景「{s.get('title')}」标了待 Archive（{s.get('marked_at', '')}）→ 跑 manage_life_scenes.py archive-marked，再写 1 个新场景")
+        todo.append(f"🗂 生活场景「{s.get('title')}」标了待 Archive（{s.get('marked_at', '')}）→ 跑 manage_life_scenes.py archive-marked" + ("（临时课，不用补新场景）" if s.get("temporary") else "，再写 1 个新场景"))
 
     # 2. 面试单元
     prog = jc.interview_progress()

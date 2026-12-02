@@ -302,7 +302,21 @@ def cmd_archive_marked(args: argparse.Namespace) -> int:
 
     all_after = get_all_scenes()
     candidates = [c for c in CANDIDATE_TOPICS if c["id"] not in all_after]
-    need_count = len(archived_list)
+    def _is_temp(sid):
+        for d in (LOCAL_SCENE_DIR, LOCAL_SCENE_DIR / "archive"):
+            fp = d / f"{sid}.json"
+            if fp.exists():
+                try:
+                    return bool(json.loads(fp.read_text(encoding="utf-8")).get("temporary"))
+                except Exception:
+                    return False
+        return False
+    temp = [s for s in archived_list if _is_temp(s["id"])]
+    if temp:
+        print(f"\nℹ️ 其中 {len(temp)} 个是临时课（temporary），归档后不用补新场景。")
+    need_count = len(archived_list) - len(temp)
+    if need_count <= 0:
+        return 0
     print(f"\n🎯 本次共归档 {need_count} 个场景。请补充生成 {need_count} 个新生活场景到 {LOCAL_SCENE_DIR}：")
     for idx, c in enumerate(candidates[:need_count], 1):
         print(f"  推荐新场景 #{idx}: id={c['id']} | {c['icon']} {c['category']} | {c['title']} ({c['subtitle']})")
